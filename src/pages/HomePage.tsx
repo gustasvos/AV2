@@ -1,6 +1,6 @@
-import Header from "../components/Header"
-import Sidebar from "../components/Sidebar"
-import MainContent from "../components/MainContent"
+import Header from "../components/HomeComponents/Header"
+import Sidebar from "../components/HomeComponents/Sidebar"
+import MainContent from "../components/HomeComponents/MainContent"
 import { useState } from "react"
 
 type itemSelecionado = '' | 'aeronaves' | 'funcionarios' | 'pecas' | 'etapas' | 'testes' | 'relatorio'
