@@ -14,6 +14,7 @@ interface TituloCampos {
 
 export default function MainContent({ itemSelecionado }: MainContentProps) {
   const [mostrarForm, setMostrarForm] = useState(false)
+  const [itens, setItens] = useState<Record<string, any[]>>({})
 
   useEffect(() => {
     setMostrarForm(false)
@@ -26,7 +27,7 @@ export default function MainContent({ itemSelecionado }: MainContentProps) {
       case "funcionarios":
         return ({ titulo: "Funcionario", campos: ["id", "nome", "telefone", "endereco", "usuario", "senha", "nivelPermissao"] })
       case "pecas":
-        return ({ titulo: "Pecas", campos: ["nome", "tipo", "fornecedor", "status"] })
+        return ({ titulo: "Peca", campos: ["nome", "tipo", "fornecedor", "status"] })
       case "etapas":
         return ({ titulo: "Etapa", campos: ["nome", "prazo", "status", "funcionarios"] })
       case "testes":
@@ -38,8 +39,15 @@ export default function MainContent({ itemSelecionado }: MainContentProps) {
     }
   }
 
-
   const { titulo, campos } = pegarTitulo()
+
+  const handleAddItem = (novoItem: Record<string, string>) => {
+    setItens((prev) => ({
+      ...prev,
+      [itemSelecionado]: [...(prev[itemSelecionado] || []), novoItem]
+    }))
+    setMostrarForm(false)
+  }
 
   return (
     <main className="flex-1 p-6 bg-gray-100 overflow-y-auto rounded-t-md">
@@ -54,36 +62,28 @@ export default function MainContent({ itemSelecionado }: MainContentProps) {
             <Button text={`Listar ${titulo}`} />
             <Button text={`Deletar ${titulo}`} className="bg-red-600 hover:bg-red-700" />
           </div>
-
         </>
       )}
 
       {mostrarForm && titulo && (
         <div className="bg-white p-6 rounded-lg shadow-md mb-6">
-          <FormCadastro titulo={titulo} campos={campos} />
+          <FormCadastro
+            titulo={titulo}
+            campos={campos}
+            onSubmit={handleAddItem}
+          />
         </div>
       )}
 
-      {/* Renderizando a Tabela com os Itens */}
       {titulo && (
         <div className="bg-white p-6 rounded-lg shadow-md">
-          <ItensTabela campos={campos} itemSelecionado={itemSelecionado} className={titulo === "Funcionario" ? "grid grid-cols-7" : "grid grid-cols-6"} />
+          <ItensTabela
+            campos={campos}
+            data={itens[itemSelecionado] || []}
+            className={titulo === "Funcionario" ? "grid grid-cols-7" : "grid grid-cols-6"}
+          />
         </div>
       )}
-
-      <div className="bg-white p-6 rounded-lg shadow-md">
-
-        <p className="text-gray-600">
-          Esta é a área do Main Content. Ela se expande para ocupar o espaço restante à
-          direita da barra lateral e abaixo do Header.
-        </p>
-
-
-
-        <div className="mt-8 h-auto bg-indigo-50 p-4 rounded-md border border-indigo-200">
-          Mais Conteúdo
-        </div>
-      </div>
     </main>
   )
 }

@@ -3,9 +3,10 @@ import { useState } from "react"
 interface FormCadastroProps {
   titulo: string
   campos: string[]
+  onSubmit: (data: Record<string, string>) => void
 }
 
-export default function FormCadastro({ titulo, campos }: FormCadastroProps) {
+export default function FormCadastro({ titulo, campos, onSubmit }: FormCadastroProps) {
   const [formData, setFormData] = useState<Record<string, string>>(
     campos.reduce((acc, campo) => {
       acc[campo] = ""
@@ -20,7 +21,8 @@ export default function FormCadastro({ titulo, campos }: FormCadastroProps) {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    console.log('Formulário enviado com os dados:', formData)
+    onSubmit(formData)
+    setFormData(campos.reduce((acc, campo) => ({ ...acc, [campo]: "" }), {}))
   }
 
   return (
