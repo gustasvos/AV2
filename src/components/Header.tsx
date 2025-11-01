@@ -1,7 +1,9 @@
-export default function Header() {
+export default function Header () {
   return (
-    <header className="bg-white flex justify-end items-center px-6 py-3 border-b border-gray-300">
-      <button className="text-sm font-medium hover:underline">Logout</button>
+    <header className="bg-gray-700 text-white p-4 sticky top-0 z-10">
+      <div className="container mx-auto">
+        <h1 className="text-xl font-semibold text-center">Aerocode</h1>
+      </div>
     </header>
   )
 }

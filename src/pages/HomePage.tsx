@@ -1,18 +1,27 @@
-import Header from "../components/Header";
-import Sidebar from "../components/Sidebar";
-import Content from "../components/MainContent";
+import Header from "../components/Header"
+import Sidebar from "../components/Sidebar"
+import MainContent from "../components/MainContent"
+import { useState } from "react"
+
+type itemSelecionado = '' | 'aeronaves' | 'funcionarios' | 'pecas' | 'etapas' | 'testes' | 'relatorio'
 
 export default function HomePage() {
+    const [itemSelecionado, setItemSelecionado] = useState<itemSelecionado>("")
+
+    const handleItemClick = (item: itemSelecionado) => {
+        setItemSelecionado(item)
+    }
+
   return (
-    <div className="h-screen flex flex-col">
+    <div className="h-screen flex flex-col bg-gray-700">
       {/* Header */}
       <Header />
 
       {/* Área principal */}
       <div className="flex flex-1">
-        <Sidebar />
-        <Content />
+        <Sidebar itemSelecionado={itemSelecionado} handleItemClick={handleItemClick}/>
+        <MainContent itemSelecionado={itemSelecionado} />
       </div>
     </div>
-  );
+  )
 }

@@ -44,17 +44,17 @@ export default function LoginPage() {
                 <form onSubmit={handleSubmit} className="flex flex-col gap-4 w-full">
                     <Input
                         label="Login"
-                        type="text"
-                        name="login"
-                        value={form.login}
+                        tipo="text"
+                        nome="login"
+                        valor={form.login}
                         onChange={handleChange}
                     />
 
                     <Input
                         label="Password"
-                        type="password"
-                        name="password"
-                        value={form.password}
+                        tipo="password"
+                        nome="password"
+                        valor={form.password}
                         onChange={handleChange}
                     />
 
