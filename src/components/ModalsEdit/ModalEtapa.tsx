@@ -11,12 +11,7 @@ interface ModalEtapaProps {
   onSave: (updated: any) => void
 }
 
-export default function ModalEtapa({
-  etapa,
-  funcionarios = [],
-  onClose,
-  onSave,
-}: ModalEtapaProps) {
+export default function ModalEtapa({ etapa, funcionarios = [], onClose, onSave }: ModalEtapaProps) {
   const [dados, setDados] = useState({ ...etapa })
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {

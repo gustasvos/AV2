@@ -53,10 +53,20 @@ export default function MainContent({ itemSelecionado }: MainContentProps) {
   const { titulo, campos } = pegarTitulo()
 
   const handleAddItem = (novoItem: Record<string, any>) => {
-    setItens(prev => ({
-      ...prev,
-      [itemSelecionado]: [...(prev[itemSelecionado] || []), novoItem]
-    }))
+    setItens(prev => {
+      const atualizados = {
+        ...prev,
+        [itemSelecionado]: [...(prev[itemSelecionado] || []), novoItem]
+      }
+      
+      localStorage.setItem(`${itemSelecionado}.json`, JSON.stringify(atualizados[itemSelecionado]))
+
+      return atualizados
+    })
+    // setItens(prev => ({
+    //   ...prev,
+    //   [itemSelecionado]: [...(prev[itemSelecionado] || []), novoItem]
+    // }))
     setMostrarForm(false)
   }
 

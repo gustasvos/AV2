@@ -13,14 +13,7 @@ interface ModalAeronaveProps {
   testesDisponiveis?: any[]
 }
 
-export default function ModalAeronave({
-  aeronave,
-  onClose,
-  onSave,
-  pecasDisponiveis = [],
-  etapasDisponiveis = [],
-  testesDisponiveis = [],
-}: ModalAeronaveProps) {
+export default function ModalAeronave({ aeronave, onClose, onSave, pecasDisponiveis = [], etapasDisponiveis = [], testesDisponiveis = [] }: ModalAeronaveProps) {
   const [dados, setDados] = useState({ ...aeronave })
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {

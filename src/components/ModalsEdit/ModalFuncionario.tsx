@@ -3,8 +3,24 @@ import Modal from "../Modal"
 import Dropdown from "../Dropdown"
 import { NivelPermissao } from "../../utils/enums"
 
-export default function ModalFuncionario({ funcionario, onClose, onSave }) {
-  const [editado, setEditado] = useState(funcionario)
+interface Funcionario {
+  id?: number
+  nome: string
+  telefone: string
+  endereco: string
+  usuario?: string
+  senha?: string
+  nivelPermissao: keyof typeof NivelPermissao | string
+}
+
+interface ModalFuncionarioProps {
+  funcionario: Funcionario
+  onClose: () => void
+  onSave: (funcionarioAtualizado: Funcionario) => void
+}
+
+export default function ModalFuncionario({ funcionario, onClose, onSave }: ModalFuncionarioProps) {
+  const [editado, setEditado] = useState<Funcionario>(funcionario)
 
   const handleChange = (e) => {
     const { name, value } = e.target

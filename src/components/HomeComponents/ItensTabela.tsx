@@ -2,10 +2,6 @@ interface ItensTabelaProps {
   campos: string[]
   data: Record<string, any>[]
   className?: string
-  /**
-   * opcional: função chamada quando o usuário clica no valor da primeira coluna.
-   * recebe o item inteiro como argumento.
-   */
   onFirstColumnClick?: (item: Record<string, any>) => void
 }
 
@@ -19,14 +15,12 @@ function formatValue(value: any) {
 export default function ItensTabela({ campos, data, className = "", onFirstColumnClick }: ItensTabelaProps) {
   return (
     <>
-      {/* cabeçalho */}
       <div className={`grid ${className} gap-4 text-left border border-gray-300 text-black p-2 font-bold bg-gray-50`}>
         {campos.map((campo, index) => (
           <div key={index}>{campo.charAt(0).toUpperCase() + campo.slice(1)}</div>
         ))}
       </div>
 
-      {/* linhas */}
       {data.length === 0 ? (
         <div className={`p-4 text-sm text-gray-500 border border-t-0 border-gray-300`}>
           Nenhum item cadastrado.
@@ -41,7 +35,7 @@ export default function ItensTabela({ campos, data, className = "", onFirstColum
               const raw = item[campo]
               const value = formatValue(raw)
 
-              // primeira coluna clicável (se callback fornecida)
+              // primeira coluna clicável
               if (colIndex === 0 && onFirstColumnClick) {
                 return (
                   <div
