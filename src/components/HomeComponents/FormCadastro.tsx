@@ -112,7 +112,7 @@ export default function FormCadastro({ titulo, campos, onSubmit }: FormCadastroP
       <div className="mt-6">
         <button
           type="submit"
-          className="w-full bg-green-600 hover:bg-green-700 text-white font-medium py-2 rounded-md cursor-pointer"
+          className="w-full bg-green-700 hover:bg-green-800 text-white font-medium py-2 rounded-md cursor-pointer"
         >
           Cadastrar {titulo}
         </button>

@@ -129,7 +129,7 @@ export default function ModalAeronave({ aeronave, onClose, onSave, onDelete, pec
         <div className="mt-4 flex justify-end gap-3">
           <button
             onClick={handleDelete}
-            className="bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded-md transition"
+            className="bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded-md transition cursor-pointer"
           >
             Excluir
           </button>

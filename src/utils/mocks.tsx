@@ -26,6 +26,7 @@ export interface Teste {
 export interface Etapa {
   id: number
   nome: string
+  prazo: Date
   descricao?: string
   status?: StatusEtapa
   funcionarios?: string[]
@@ -43,7 +44,7 @@ export interface Aeronave {
   testes?: Teste[]
 }
 
-/* ===== Peças (3 itens) ===== */
+// peças
 export const pecasMock: Peca[] = [
   {
     id: 1,
@@ -68,7 +69,7 @@ export const pecasMock: Peca[] = [
   },
 ]
 
-/* ===== Testes (3 itens) ===== */
+// testes
 export const testesMock: Teste[] = [
   {
     id: 1,
@@ -90,11 +91,12 @@ export const testesMock: Teste[] = [
   },
 ]
 
-/* ===== Etapas (3 itens) ===== */
+// etapas
 export const etapasMock: Etapa[] = [
   {
     id: 1,
     nome: "Montagem Inicial",
+    prazo: new Date(),
     descricao: "Acoplamento das principais estruturas",
     status: StatusEtapa.PENDENTE,
     funcionarios: [],
@@ -102,6 +104,7 @@ export const etapasMock: Etapa[] = [
   {
     id: 2,
     nome: "Revisão de Sistemas",
+    prazo: new Date(),
     descricao: "Verificação de sistemas hidráulicos e elétricos",
     status: StatusEtapa.ANDAMENTO,
     funcionarios: [],
@@ -109,13 +112,14 @@ export const etapasMock: Etapa[] = [
   {
     id: 3,
     nome: "Teste de Voo",
+    prazo: new Date(),
     descricao: "Avaliação de performance e estabilidade",
     status: StatusEtapa.CONCLUIDA,
     funcionarios: [],
   },
 ]
 
-/* ===== Aeronaves (3 itens) - referenciando objetos acima ===== */
+// aeronaves referenciando objetos peças, etapas e testes
 export const aeronavesMock: Aeronave[] = [
   {
     id: 1,
@@ -124,7 +128,6 @@ export const aeronavesMock: Aeronave[] = [
     tipo: TipoAeronave.COMERCIAL,
     capacidade: 180,
     alcance: 6100,
-    // associações: objetos completos para facilitar uso nos modais/relatórios
     pecas: [pecasMock[0], pecasMock[1]],
     etapas: [etapasMock[0], etapasMock[1]],
     testes: [testesMock[0], testesMock[1]],

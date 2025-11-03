@@ -10,7 +10,7 @@ export default function Button({ text, type = "button", onClick, className }: Bu
     <button
       type={type}
       onClick={onClick}
-      className={`bg-gray-800 text-white font-medium p-2 rounded-md hover:bg-gray-700 transition-colors cursor-pointer ${className}`}
+      className={`bg-[#000927] text-white font-medium p-2 rounded-md hover:bg-[#000953] transition-colors cursor-pointer ${className}`}
       >
       {text}
     </button>

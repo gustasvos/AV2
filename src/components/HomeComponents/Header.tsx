@@ -24,7 +24,7 @@ export default function Header() {
   }
 
   return (
-    <header className="bg-gray-700 text-white p-4 flex items-center justify-between sticky top-0 z-10">
+    <header className="text-white p-4 flex items-center justify-between top-0 z-10">
       <div className="text-sm font-medium">
         {usuario ? `${usuario.nome} (${usuario.nivelPermissao})` : ""}
       </div>

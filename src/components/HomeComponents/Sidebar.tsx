@@ -31,8 +31,8 @@ export default function Sidebar({ itemSelecionado, handleItemClick }: SidebarPro
 
     return (
         <aside
-            className={`bg-gray-700 text-white h-full shrink-0 shadow-xl transition-all duration-300 ${aberta ? "w-64" : "w-16"}`}>
-            <div className={`flex items-center justify-between border-b border-gray-600 p-4 transition-all`}>
+            className={`text-white h-full shrink-0 shadow-xl transition-all duration-300 ${aberta ? "w-64" : "w-16"}`}>
+            <div className={`flex items-center justify-between border-b border-[#000953] p-4 transition-all`}>
                 <button
                     onClick={toggleSidebar}
                     className="text-gray-200 hover:text-white transition cursor-pointer"
@@ -48,7 +48,7 @@ export default function Sidebar({ itemSelecionado, handleItemClick }: SidebarPro
                         <li key={id}>
                             <a
                                 href={`#${id}`}
-                                className={`flex items-center gap-3 p-2 rounded transition-colors hover:bg-gray-600 ${itemSelecionado === id ? "bg-gray-600" : ""}`}
+                                className={`flex items-center gap-3 p-2 rounded transition-colors hover:bg-[#000953] ${itemSelecionado === id ? "bg-[#000953]" : ""}`}
                                 onClick={(e) => {
                                     e.preventDefault()
                                     handleItemClick(id as any)

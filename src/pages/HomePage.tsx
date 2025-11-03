@@ -13,11 +13,9 @@ export default function HomePage() {
     }
 
   return (
-    <div className="h-screen flex flex-col bg-gray-700">
-      {/* Header */}
+    <div className="h-screen flex flex-col bg-[#000927]">
       <Header />
 
-      {/* Área principal */}
       <div className="flex flex-1">
         <Sidebar itemSelecionado={itemSelecionado} handleItemClick={handleItemClick}/>
         <MainContent itemSelecionado={itemSelecionado} />

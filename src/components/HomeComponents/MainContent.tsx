@@ -32,7 +32,7 @@ export default function MainContent({ itemSelecionado }: MainContentProps) {
   const nivel = usuarioLogado?.nivelPermissao
   const isAdmin = nivel === "ADMIN"
   const isEngenheiro = nivel === "ENGENHEIRO"
-  const isOperador = nivel === "OPERADOR"
+  // const isOperador = nivel === "OPERADOR"
 
   const podeEditarOuCadastrar = isAdmin || isEngenheiro
   const podeVerFuncionarios = isAdmin
@@ -182,7 +182,7 @@ export default function MainContent({ itemSelecionado }: MainContentProps) {
                 text="Criar Relatório"
                 onClick={handleCriarRelatorio}
                 disabled={!aeronaveSelecionada}
-                className="w-full bg-green-600 hover:bg-green-700 text-white font-medium py-2 rounded-md cursor-pointer"
+                className="w-full bg-green-700 hover:bg-green-800 text-white font-medium py-2 rounded-md cursor-pointer"
               />
             </div>
           ) : (

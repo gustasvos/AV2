@@ -37,7 +37,6 @@ export default function ModalEtapa({ etapa, funcionarios = [], onClose, onSave }
     <Modal title={`Editar Etapa: ${dados.nome || ""}`} onClose={onClose}>
       <div className="flex flex-col gap-4">
 
-        {/* Nome */}
         <div>
           <label className="block text-gray-700">Nome</label>
           <input
@@ -49,7 +48,6 @@ export default function ModalEtapa({ etapa, funcionarios = [], onClose, onSave }
           />
         </div>
 
-        {/* Prazo */}
         <div>
           <label className="block text-gray-700">Prazo</label>
           <input

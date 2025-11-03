@@ -36,7 +36,6 @@ export default function ModalPeca({ peca, onClose, onSave, onDelete }: ModalPeca
   return (
     <Modal title={`Editar Peça: ${dados.nome || ""}`} onClose={onClose}>
       <div className="flex flex-col gap-4">
-        {/* Nome */}
         <div>
           <label className="block text-gray-700">Nome</label>
           <input
@@ -48,7 +47,6 @@ export default function ModalPeca({ peca, onClose, onSave, onDelete }: ModalPeca
           />
         </div>
 
-        {/* Fornecedor */}
         <div>
           <label className="block text-gray-700">Fornecedor</label>
           <input
@@ -60,7 +58,6 @@ export default function ModalPeca({ peca, onClose, onSave, onDelete }: ModalPeca
           />
         </div>
 
-        {/* Tipo */}
         <Dropdown
           label="Tipo"
           name="tipo"
@@ -69,7 +66,6 @@ export default function ModalPeca({ peca, onClose, onSave, onDelete }: ModalPeca
           options={tipoOptions}
         />
 
-        {/* Status */}
         <Dropdown
           label="Status"
           name="status"
@@ -83,11 +79,10 @@ export default function ModalPeca({ peca, onClose, onSave, onDelete }: ModalPeca
           options={statusOptions}
         />
 
-        {/* Botões de ação */}
         <div className="mt-4 flex justify-end gap-3">
           <button
             onClick={handleDelete}
-            className="bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded-md transition"
+            className="bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded-md transition cursor-pointer"
           >
             Excluir
           </button>
