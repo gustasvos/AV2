@@ -3,7 +3,7 @@ import { NivelPermissao } from "./enums"
 export const funcionariosMock = [
   {
     id: 1,
-    nome: "Administrador Geral",
+    nome: "Gustavo Rosa",
     telefone: "(11) 99999-1111",
     endereco: "Avenida Central, 1000",
     usuario: "admin",
@@ -12,7 +12,7 @@ export const funcionariosMock = [
   },
   {
     id: 2,
-    nome: "Engenheiro de Testes",
+    nome: "Gustavo Rosa",
     telefone: "(11) 99999-2222",
     endereco: "Rua dos Hangáres, 200",
     usuario: "eng",
@@ -21,7 +21,7 @@ export const funcionariosMock = [
   },
   {
     id: 3,
-    nome: "Operador de Produção",
+    nome: "Gustavo Rosa",
     telefone: "(11) 99999-3333",
     endereco: "Travessa do Aeroporto, 300",
     usuario: "op",

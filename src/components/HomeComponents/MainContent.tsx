@@ -3,6 +3,7 @@ import Button from "../Button"
 import FormCadastro from "./FormCadastro"
 import ItensTabela from "./ItensTabela"
 
+import { pecasMock, etapasMock, testesMock, aeronavesMock } from "../../utils/mocks"
 import ModalAeronave from "../ModalsEdit/ModalAeronave"
 import ModalEtapa from "../ModalsEdit/ModalEtapa"
 import ModalFuncionario from "../ModalsEdit/ModalFuncionario"
@@ -26,10 +27,58 @@ export default function MainContent({ itemSelecionado }: MainContentProps) {
   const [itemSelecionadoTabela, setItemSelecionadoTabela] = useState<Record<string, any> | null>(null)
   const [aeronaveSelecionada, setAeronaveSelecionada] = useState<any | null>(null)
 
+  // controle de usuário
+  const usuarioLogado = JSON.parse(localStorage.getItem("usuarioLogado") || "null")
+  const nivel = usuarioLogado?.nivelPermissao
+  const isAdmin = nivel === "ADMIN"
+  const isEngenheiro = nivel === "ENGENHEIRO"
+  const isOperador = nivel === "OPERADOR"
+
+  const podeEditarOuCadastrar = isAdmin || isEngenheiro
+  const podeVerFuncionarios = isAdmin
+
+
+
   useEffect(() => {
-    setMostrarForm(false)
-    setAeronaveSelecionada(null)
-  }, [itemSelecionado])
+    // localStorage.clear()
+    const carregarOuMockar = () => {
+      try {
+        const temAeronaves = localStorage.getItem("aeronaves.json")
+
+        if (!temAeronaves) {
+          const dadosIniciais: Record<string, any[]> = {
+            funcionarios: [],
+            pecas: pecasMock,
+            etapas: etapasMock,
+            testes: testesMock,
+            aeronaves: aeronavesMock,
+          }
+
+          Object.entries(dadosIniciais).forEach(([chave, valor]) => {
+            localStorage.setItem(`${chave}.json`, JSON.stringify(valor))
+          })
+
+          setItens(dadosIniciais)
+        } else {
+          const carregados: Record<string, any[]> = {}
+          const chaves = ["funcionarios", "pecas", "etapas", "testes", "aeronaves"]
+
+          chaves.forEach((chave) => {
+            const dados = localStorage.getItem(`${chave}.json`)
+            carregados[chave] = dados ? JSON.parse(dados) : []
+          })
+
+          setItens(carregados)
+        }
+      } catch (erro) {
+        console.error("Erro ao carregar mocks/localStorage:", erro)
+      }
+    }
+
+    carregarOuMockar()
+  }, [])
+
+
 
   const pegarTitulo = (): TituloCampos => {
     switch (itemSelecionado) {
@@ -54,33 +103,36 @@ export default function MainContent({ itemSelecionado }: MainContentProps) {
 
   const handleAddItem = (novoItem: Record<string, any>) => {
     setItens(prev => {
+      const novoId = novoItem.id ?? Date.now()
+      const itemComId = { ...novoItem, id: novoId }
+
       const atualizados = {
         ...prev,
-        [itemSelecionado]: [...(prev[itemSelecionado] || []), novoItem]
+        [itemSelecionado]: [...(prev[itemSelecionado] || []), itemComId]
       }
-      
+
+      localStorage.setItem(`${itemSelecionado}.json`, JSON.stringify(atualizados[itemSelecionado]))
+      return atualizados
+    })
+    setMostrarForm(false)
+  }
+
+
+  const handleSave = (updatedItem: any) => {
+    setItens(prev => {
+      const atualizados = {
+        ...prev,
+        [itemSelecionado]: prev[itemSelecionado].map(it =>
+          it.id === updatedItem.id ? updatedItem : it
+        )
+      }
       localStorage.setItem(`${itemSelecionado}.json`, JSON.stringify(atualizados[itemSelecionado]))
 
       return atualizados
     })
-    // setItens(prev => ({
-    //   ...prev,
-    //   [itemSelecionado]: [...(prev[itemSelecionado] || []), novoItem]
-    // }))
-    setMostrarForm(false)
-  }
-
-  const handleSave = (updatedItem: any) => {
-    setItens(prev => ({
-      ...prev,
-      [itemSelecionado]: prev[itemSelecionado].map(it =>
-        it.codigo === updatedItem.codigo || it.id === updatedItem.id || it.nome === updatedItem.nome
-          ? updatedItem
-          : it
-      )
-    }))
     setItemSelecionadoTabela(null)
   }
+
 
   const handleCriarRelatorio = () => {
     if (!aeronaveSelecionada) return
@@ -103,10 +155,13 @@ export default function MainContent({ itemSelecionado }: MainContentProps) {
           <h2 className="text-3xl font-bold text-gray-800 mb-6">{titulo}</h2>
 
           <div className="space-x-4 mb-6">
-            <Button text={`Cadastrar ${titulo}`} onClick={() => setMostrarForm(true)} />
+            {(itemSelecionado === "funcionarios" ? podeVerFuncionarios : podeEditarOuCadastrar) && (
+              <Button text={`Cadastrar ${titulo}`} onClick={() => setMostrarForm(true)} />
+            )}
           </div>
         </>
       )}
+
 
       {mostrarForm && titulo && (
         <div className="bg-white p-6 rounded-lg shadow-md mb-6">
@@ -127,6 +182,7 @@ export default function MainContent({ itemSelecionado }: MainContentProps) {
                 text="Criar Relatório"
                 onClick={handleCriarRelatorio}
                 disabled={!aeronaveSelecionada}
+                className="w-full bg-green-600 hover:bg-green-700 text-white font-medium py-2 rounded-md cursor-pointer"
               />
             </div>
           ) : (
@@ -137,12 +193,71 @@ export default function MainContent({ itemSelecionado }: MainContentProps) {
 
       {titulo && (
         <div className="bg-white p-6 rounded-lg shadow-md">
-          <ItensTabela
-            campos={campos}
-            data={itens[itemSelecionado] || []}
-            className={titulo === "Funcionário" ? "grid grid-cols-7" : "grid grid-cols-6"}
-            onFirstColumnClick={(item) => setItemSelecionadoTabela(item.aeronave || item)}
-          />
+          {itemSelecionado === "relatorio" ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {(itens["relatorio"] || []).length === 0 ? (
+                <div className="p-4 text-sm text-gray-500 text-center col-span-full">
+                  Nenhum relatório cadastrado.
+                </div>
+              ) : (
+                itens["relatorio"].map((rel, idx) => {
+                  const a = rel.aeronave
+                  return (
+                    <div
+                      key={idx}
+                      onClick={() => setItemSelecionadoTabela(a)}
+                      className="bg-white rounded-xl shadow-md p-5 hover:shadow-lg hover:scale-[1.01] transition-all cursor-pointer border border-gray-200"
+                    >
+                      <h3 className="text-lg font-semibold text-gray-800 mb-2">
+                        {a.modelo} ({a.codigo})
+                      </h3>
+                      <p className="text-sm text-gray-600 mb-3">
+                        Tipo: <span className="font-medium">{a.tipo}</span>
+                      </p>
+
+                      <div className="text-sm text-gray-700 space-y-1">
+                        <p>
+                          <span className="font-semibold">Peças:</span>{" "}
+                          {a.pecas?.map((p: any) => p.nome).join(", ") || "—"}
+                        </p>
+                        <p>
+                          <span className="font-semibold">Etapas:</span>{" "}
+                          {a.etapas?.map((e: any) => e.nome).join(", ") || "—"}
+                        </p>
+                        <p>
+                          <span className="font-semibold">Testes:</span>{" "}
+                          {a.testes?.map((t: any) => t.tipo).join(", ") || "—"}
+                        </p>
+                      </div>
+
+                      <div className="mt-4 border-t pt-2 text-xs text-gray-500">
+                        Capacidade: {a.capacidade} | Alcance: {a.alcance}
+                      </div>
+                    </div>
+                  )
+                })
+              )}
+            </div>
+          ) : (
+            <ItensTabela
+              campos={campos}
+              data={itens[itemSelecionado] || []}
+              className={titulo === "Funcionário" ? "grid grid-cols-7" : "grid grid-cols-6"}
+              onRowClick={(item) => {
+                const podeAbrir =
+                  itemSelecionado === "funcionarios"
+                    ? podeVerFuncionarios
+                    : podeEditarOuCadastrar
+
+                if (!podeAbrir) {
+                  alert("Você não tem permissão para editar este item.")
+                  return
+                }
+                setItemSelecionadoTabela(item.aeronave || item)
+              }}
+            />
+          )}
+
 
           {itemSelecionadoTabela && (
             <>
@@ -157,13 +272,14 @@ export default function MainContent({ itemSelecionado }: MainContentProps) {
                 />
               )}
 
-              {itemSelecionado === "funcionarios" && (
+              {itemSelecionado === "funcionarios" && isAdmin && (
                 <ModalFuncionario
                   funcionario={itemSelecionadoTabela}
                   onClose={() => setItemSelecionadoTabela(null)}
                   onSave={handleSave}
                 />
               )}
+
 
               {itemSelecionado === "pecas" && (
                 <ModalPeca

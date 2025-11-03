@@ -1,15 +1,15 @@
-import { createContext, useContext, useState, useEffect, type ReactNode } from "react";
+import { createContext, useContext, useState, type ReactNode } from "react";
+import { NivelPermissao } from "../utils/enums";
 
 interface Usuario {
+  id: number;
   nome: string;
-  usuario: string;
-  senha: string;
-  nivelPermissao: "ADMIN" | "ENGENHEIRO" | "OPERADOR";
+  nivelPermissao: NivelPermissao;
 }
 
 interface AuthContextType {
   usuario: Usuario | null;
-  login: (login: string, senha: string) => boolean;
+  login: (usuario: Usuario) => void;
   logout: () => void;
 }
 
@@ -18,29 +18,8 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [usuario, setUsuario] = useState<Usuario | null>(null);
 
-  useEffect(() => {
-    const data = localStorage.getItem("usuarioLogado");
-    if (data) setUsuario(JSON.parse(data));
-  }, []);
-
-  const login = (login: string, senha: string): boolean => {
-    const funcionarios = JSON.parse(localStorage.getItem("funcionarios.json") || "[]");
-    const encontrado = funcionarios.find(
-      (f: Usuario) => f.usuario === login && f.senha === senha
-    );
-
-    if (encontrado) {
-      setUsuario(encontrado);
-      localStorage.setItem("usuarioLogado", JSON.stringify(encontrado));
-      return true;
-    }
-    return false;
-  };
-
-  const logout = () => {
-    setUsuario(null);
-    localStorage.removeItem("usuarioLogado");
-  };
+  const login = (user: Usuario) => setUsuario(user);
+  const logout = () => setUsuario(null);
 
   return (
     <AuthContext.Provider value={{ usuario, login, logout }}>
@@ -50,7 +29,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 }
 
 export function useAuth() {
-  const ctx = useContext(AuthContext);
-  if (!ctx) throw new Error("useAuth deve ser usado dentro de AuthProvider");
-  return ctx;
+  const context = useContext(AuthContext);
+  if (!context) throw new Error("useAuth deve ser usado dentro de AuthProvider");
+  return context;
 }

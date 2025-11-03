@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { Plane, Users, Settings, Wrench, FileText, Activity, Menu } from "lucide-react"
+import { NivelPermissao } from "../../utils/enums"
 
 interface SidebarProps {
     itemSelecionado: '' | 'aeronaves' | 'funcionarios' | 'pecas' | 'etapas' | 'testes' | 'relatorio'
@@ -11,6 +12,9 @@ export default function Sidebar({ itemSelecionado, handleItemClick }: SidebarPro
 
     const toggleSidebar = () => setAberta(prev => !prev)
 
+    const usuarioLogado = JSON.parse(localStorage.getItem("usuarioLogado") || "null")
+    const nivel = usuarioLogado?.nivelPermissao
+
     const itens = [
         { id: "aeronaves", nome: "Aeronaves", icon: Plane },
         { id: "funcionarios", nome: "Funcionários", icon: Users },
@@ -20,12 +24,19 @@ export default function Sidebar({ itemSelecionado, handleItemClick }: SidebarPro
         { id: "relatorio", nome: "Relatório", icon: FileText },
     ]
 
+    const itensVisiveis =
+        nivel === NivelPermissao.OPERADOR
+            ? itens.filter((item) => item.id !== "funcionarios")
+            : itens
+
     return (
-        <aside className={`bg-gray-700 text-white h-full shrink-0 shadow-xl transition-all duration-300 ${aberta ? "w-64" : "w-16"}`}>
+        <aside
+            className={`bg-gray-700 text-white h-full shrink-0 shadow-xl transition-all duration-300 ${aberta ? "w-64" : "w-16"}`}>
             <div className={`flex items-center justify-between border-b border-gray-600 p-4 transition-all`}>
                 <button
                     onClick={toggleSidebar}
-                    className="text-gray-200 hover:text-white transition cursor-pointer">
+                    className="text-gray-200 hover:text-white transition cursor-pointer"
+                >
                     <Menu />
                 </button>
                 {aberta && <h3 className="text-lg font-bold text-center w-full">Menu</h3>}
@@ -33,7 +44,7 @@ export default function Sidebar({ itemSelecionado, handleItemClick }: SidebarPro
 
             <nav className="p-4">
                 <ul className="space-y-2">
-                    {itens.map(({ id, nome, icon: Icon }) => (
+                    {itensVisiveis.map(({ id, nome, icon: Icon }) => (
                         <li key={id}>
                             <a
                                 href={`#${id}`}

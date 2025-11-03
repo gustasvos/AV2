@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react"
-import { useAuth } from "../AuthContext"
 import { useNavigate } from "react-router-dom"
 
 interface Usuario {
@@ -34,7 +33,7 @@ export default function Header() {
 
       <button
         onClick={handleLogout}
-        className="text-sm font-medium text-white hover:text-gray-300 transition"
+        className="text-sm font-medium text-white hover:text-gray-300 transition cursor-pointer"
       >
         Logout
       </button>

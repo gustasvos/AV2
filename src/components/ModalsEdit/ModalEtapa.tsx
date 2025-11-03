@@ -61,7 +61,6 @@ export default function ModalEtapa({ etapa, funcionarios = [], onClose, onSave }
           />
         </div>
 
-        {/* Status (seguindo enum + regra de avanço) */}
         <Dropdown
           label="Status"
           name="status"
@@ -71,28 +70,24 @@ export default function ModalEtapa({ etapa, funcionarios = [], onClose, onSave }
             const ordem = ["PENDENTE", "ANDAMENTO", "CONCLUIDA"]
             const atualIdx = ordem.indexOf(dados.status)
             const novoIdx = ordem.indexOf(novoStatus)
-            // só permite avançar
             if (novoIdx >= atualIdx) setDados((prev) => ({ ...prev, status: novoStatus }))
           }}
           options={statusOptions}
         />
 
-        {/* Associação de Funcionários */}
-        <div className="mt-2 border-t pt-3">
-          <Dropdown
-            label="Adicionar Funcionário à Etapa"
-            name="funcionarios"
-            value=""
-            onChange={(e) => handleAddFuncionario(e.target.value)}
-            options={funcionarios.map((f) => f.nome)}
-          />
+        <Dropdown
+          label="Adicionar Funcionário à Etapa"
+          name="funcionarios"
+          value=""
+          onChange={(e) => handleAddFuncionario(e.target.value)}
+          options={funcionarios.map((f) => f.nome)}
+        />
 
-          {dados.funcionarios?.length > 0 && (
-            <p className="text-sm text-gray-600 mt-1">
-              Funcionários: {dados.funcionarios.join(", ")}
-            </p>
-          )}
-        </div>
+        {dados.funcionarios?.length > 0 && (
+          <p className="text-sm text-gray-600 mt-1">
+            Funcionários: {dados.funcionarios.join(", ")}
+          </p>
+        )}
 
         <div className="mt-4">
           <Button text="Salvar Alterações" onClick={handleSave} />

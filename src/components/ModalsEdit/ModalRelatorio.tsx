@@ -29,11 +29,11 @@ export default function ModalRelatorio({ aeronave, onClose }: ModalRelatorioProp
 
   return (
     <Modal title={`Relatório da Aeronave - Código: ${aeronave.codigo || aeronave.id || ""}`} onClose={onClose}>
-      <div className="font-mono text-sm text-gray-800 whitespace-pre-line">
-        Cliente: {aeronave.cliente || "N/A"}
-        {"\n"}Data de Entrega: {aeronave.dataEntrega || "N/A"}
+      <div className="font-mono text-md text-gray-800 whitespace-pre-line">
+        {/* Cliente: {aeronave.cliente || "N/A"}
+        {"\n"}Data de Entrega: {aeronave.dataEntrega || "N/A"} */}
 
-        {"\n\n"}Detalhes da Aeronave:
+        {"\n"}Detalhes da Aeronave:
         {"\n"}  Código: {aeronave.codigo ?? "N/A"}
         {"\n"}  Modelo: {aeronave.modelo ?? "N/A"}
         {"\n"}  Tipo: {aeronave.tipo ?? "N/A"}

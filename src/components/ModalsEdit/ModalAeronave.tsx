@@ -8,12 +8,13 @@ interface ModalAeronaveProps {
   aeronave: any
   onClose: () => void
   onSave: (updated: any) => void
+  onDelete?: (id: string | number) => void
   pecasDisponiveis?: any[]
   etapasDisponiveis?: any[]
   testesDisponiveis?: any[]
 }
 
-export default function ModalAeronave({ aeronave, onClose, onSave, pecasDisponiveis = [], etapasDisponiveis = [], testesDisponiveis = [] }: ModalAeronaveProps) {
+export default function ModalAeronave({ aeronave, onClose, onSave, onDelete, pecasDisponiveis = [], etapasDisponiveis = [], testesDisponiveis = [] }: ModalAeronaveProps) {
   const [dados, setDados] = useState({ ...aeronave })
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
@@ -29,8 +30,13 @@ export default function ModalAeronave({ aeronave, onClose, onSave, pecasDisponiv
     }))
   }
 
-  const handleSave = () => {
-    onSave(dados)
+  const handleSave = () => onSave(dados)
+
+  const handleDelete = () => {
+    if (window.confirm("Tem certeza que deseja excluir esta aeronave?")) {
+      onDelete?.(dados.id || dados.codigo)
+      onClose()
+    }
   }
 
   return (
@@ -99,7 +105,6 @@ export default function ModalAeronave({ aeronave, onClose, onSave, pecasDisponiv
           )}
         </div>
 
-
         {/* Associação de Etapas */}
         <div className="border-t pt-3">
           <Dropdown
@@ -132,7 +137,14 @@ export default function ModalAeronave({ aeronave, onClose, onSave, pecasDisponiv
           )}
         </div>
 
-        <div className="mt-4">
+        {/* Botões de ação */}
+        <div className="mt-4 flex justify-end gap-3">
+          <button
+            onClick={handleDelete}
+            className="bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded-md transition"
+          >
+            Excluir
+          </button>
           <Button text="Salvar Alterações" onClick={handleSave} />
         </div>
       </div>

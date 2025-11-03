@@ -76,6 +76,20 @@ export default function LoginPage() {
 
           <Button text="Entrar" type="submit" />
         </form>
+        <div className="text-xs text-gray-600 mt-4 text-center border-t border-gray-200 pt-3 w-full">
+          <p className="font-semibold mb-1">Usuários disponíveis para login:</p>
+          <ul className="space-y-1">
+            <li>
+              <span className="font-medium">Administrador:</span> login: <code>admin</code> / senha: <code>admin</code>
+            </li>
+            <li>
+              <span className="font-medium">Engenheiro:</span> login: <code>eng</code> / senha: <code>eng</code>
+            </li>
+            <li>
+              <span className="font-medium">Operador:</span> login: <code>op</code> / senha: <code>op</code>
+            </li>
+          </ul>
+        </div>
       </div>
     </div>
   )

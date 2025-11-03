@@ -8,9 +8,10 @@ interface ModalPecaProps {
   peca: any
   onClose: () => void
   onSave: (updated: any) => void
+  onDelete?: (id: number | string) => void
 }
 
-export default function ModalPeca({ peca, onClose, onSave }: ModalPecaProps) {
+export default function ModalPeca({ peca, onClose, onSave, onDelete }: ModalPecaProps) {
   const [dados, setDados] = useState({ ...peca })
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
@@ -20,6 +21,13 @@ export default function ModalPeca({ peca, onClose, onSave }: ModalPecaProps) {
 
   const handleSave = () => {
     onSave(dados)
+  }
+
+  const handleDelete = () => {
+    if (window.confirm("Tem certeza que deseja excluir esta peça?")) {
+      onDelete?.(dados.id || "")
+      onClose()
+    }
   }
 
   const statusOptions = Object.values(StatusPeca)
@@ -61,7 +69,7 @@ export default function ModalPeca({ peca, onClose, onSave }: ModalPecaProps) {
           options={tipoOptions}
         />
 
-        {/* Status (segue ordem lógica) */}
+        {/* Status */}
         <Dropdown
           label="Status"
           name="status"
@@ -70,13 +78,19 @@ export default function ModalPeca({ peca, onClose, onSave }: ModalPecaProps) {
             const ordem = ["EM_PRODUCAO", "EM_TRANSPORTE", "PRONTA"]
             const atualIdx = ordem.indexOf(dados.status)
             const novoIdx = ordem.indexOf(e.target.value)
-            // só permite avançar
             if (novoIdx >= atualIdx) setDados((prev) => ({ ...prev, status: e.target.value }))
           }}
           options={statusOptions}
         />
 
-        <div className="mt-4">
+        {/* Botões de ação */}
+        <div className="mt-4 flex justify-end gap-3">
+          <button
+            onClick={handleDelete}
+            className="bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded-md transition"
+          >
+            Excluir
+          </button>
           <Button text="Salvar Alterações" onClick={handleSave} />
         </div>
       </div>
