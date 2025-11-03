@@ -3,13 +3,12 @@ import Button from "../components/Button"
 import Input from "../components/Input"
 import { useNavigate } from "react-router-dom"
 import { AlertTriangle } from "lucide-react"
-import { useAuth } from "../components/AuthContext"
+import { funcionariosMock } from "../utils/mockFuncionarios"
 
 export default function LoginPage() {
   const [form, setForm] = useState({ login: "", password: "" })
   const [errorMessage, setErrorMessage] = useState("")
   const navigate = useNavigate()
-  const { login } = useAuth()
 
   const handleChange = useCallback(
     (e: any) => {
@@ -29,17 +28,21 @@ export default function LoginPage() {
         return
       }
 
-      // tenta login local
-      const sucesso = login(form.login, form.password)
+      const usuarioEncontrado = funcionariosMock.find(
+        (f) => f.usuario === form.login && f.senha === form.password
+      )
 
-      // se não encontrou, só navega normalmente
-      if (!sucesso) {
-        console.warn("Usuário não encontrado — entrando sem autenticação.")
+      if (!usuarioEncontrado) {
+        setErrorMessage("Usuário ou senha incorretos.")
+        return
       }
+
+      // Armazena o usuário logado no localStorage
+      localStorage.setItem("usuarioLogado", JSON.stringify(usuarioEncontrado))
 
       navigate("/home")
     },
-    [form, login, navigate]
+    [form, navigate]
   )
 
   return (

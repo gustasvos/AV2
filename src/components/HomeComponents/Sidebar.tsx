@@ -1,28 +1,50 @@
+import { useState } from "react"
+import { Plane, Users, Settings, Wrench, FileText, Activity, Menu } from "lucide-react"
+
 interface SidebarProps {
     itemSelecionado: '' | 'aeronaves' | 'funcionarios' | 'pecas' | 'etapas' | 'testes' | 'relatorio'
     handleItemClick: (item: '' | 'aeronaves' | 'funcionarios' | 'pecas' | 'etapas' | 'testes' | 'relatorio') => void
 }
 
 export default function Sidebar({ itemSelecionado, handleItemClick }: SidebarProps) {
+    const [aberta, setAberta] = useState<boolean>(true)
+
+    const toggleSidebar = () => setAberta(prev => !prev)
+
+    const itens = [
+        { id: "aeronaves", nome: "Aeronaves", icon: Plane },
+        { id: "funcionarios", nome: "Funcionários", icon: Users },
+        { id: "pecas", nome: "Peças", icon: Wrench },
+        { id: "etapas", nome: "Etapas", icon: Settings },
+        { id: "testes", nome: "Testes", icon: Activity },
+        { id: "relatorio", nome: "Relatório", icon: FileText },
+    ]
+
     return (
-        <aside className="bg-gray-700 text-white w-64 min-w-[16rem] h-full shrink-0 shadow-xl">
-            <div className="p-4 border-b border-gray-600">
-                <h3 className="text-lg font-bold">Menu Principal</h3>
+        <aside className={`bg-gray-700 text-white h-full shrink-0 shadow-xl transition-all duration-300 ${aberta ? "w-64" : "w-16"}`}>
+            <div className={`flex items-center justify-between border-b border-gray-600 p-4 transition-all`}>
+                <button
+                    onClick={toggleSidebar}
+                    className="text-gray-200 hover:text-white transition cursor-pointer">
+                    <Menu />
+                </button>
+                {aberta && <h3 className="text-lg font-bold text-center w-full">Menu</h3>}
             </div>
 
             <nav className="p-4">
                 <ul className="space-y-2">
-                    {['aeronaves', 'funcionarios', 'pecas', 'etapas', 'testes', 'relatorio'].map((item) => (
-                        <li key={item}>
+                    {itens.map(({ id, nome, icon: Icon }) => (
+                        <li key={id}>
                             <a
-                                href={`#${item}`}
-                                className={`block p-2 rounded hover:bg-gray-600 ${itemSelecionado === item ? 'bg-gray-600' : ''}`}
+                                href={`#${id}`}
+                                className={`flex items-center gap-3 p-2 rounded transition-colors hover:bg-gray-600 ${itemSelecionado === id ? "bg-gray-600" : ""}`}
                                 onClick={(e) => {
                                     e.preventDefault()
-                                    handleItemClick(item)
+                                    handleItemClick(id as any)
                                 }}
                             >
-                                {item.charAt(0).toUpperCase() + item.slice(1)}
+                                <Icon size={20} />
+                                {aberta && <span>{nome}</span>}
                             </a>
                         </li>
                     ))}
