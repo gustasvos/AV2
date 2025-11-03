@@ -42,7 +42,6 @@ export default function ModalAeronave({ aeronave, onClose, onSave, onDelete, pec
   return (
     <Modal title={`Editar Aeronave: ${dados.codigo || ""}`} onClose={onClose}>
       <div className="flex flex-col gap-4">
-        {/* Modelo */}
         <div>
           <label className="block text-gray-700">Modelo</label>
           <input
@@ -54,7 +53,6 @@ export default function ModalAeronave({ aeronave, onClose, onSave, onDelete, pec
           />
         </div>
 
-        {/* Tipo (Dropdown com Enum) */}
         <Dropdown
           label="Tipo"
           name="tipo"
@@ -63,7 +61,6 @@ export default function ModalAeronave({ aeronave, onClose, onSave, onDelete, pec
           options={Object.values(TipoAeronave)}
         />
 
-        {/* Capacidade */}
         <div>
           <label className="block text-gray-700">Capacidade</label>
           <input
@@ -75,7 +72,6 @@ export default function ModalAeronave({ aeronave, onClose, onSave, onDelete, pec
           />
         </div>
 
-        {/* Alcance */}
         <div>
           <label className="block text-gray-700">Alcance</label>
           <input
@@ -87,8 +83,7 @@ export default function ModalAeronave({ aeronave, onClose, onSave, onDelete, pec
           />
         </div>
 
-        {/* Associação de Peças */}
-        <div className="mt-2 border-t pt-3">
+
           <Dropdown
             label="Associar Peça (apenas prontas)"
             name="pecas"
@@ -99,45 +94,38 @@ export default function ModalAeronave({ aeronave, onClose, onSave, onDelete, pec
               .map((p) => p.nome)}
           />
           {dados.pecas?.length > 0 && (
-            <p className="text-sm text-gray-600 mt-1">
-              Peças vinculadas: {dados.pecas.join(", ")}
+            <p className="text-sm text-gray-600">
+              Peças associadas: {dados.pecas.join(", ")}
             </p>
           )}
-        </div>
 
-        {/* Associação de Etapas */}
-        <div className="border-t pt-3">
-          <Dropdown
-            label="Associar Etapa"
-            name="etapas"
-            value=""
-            onChange={(e) => handleAddRelacionamento("etapas", e.target.value)}
-            options={etapasDisponiveis.map((e) => e.nome)}
-          />
-          {dados.etapas?.length > 0 && (
-            <p className="text-sm text-gray-600 mt-1">
-              Etapas vinculadas: {dados.etapas.join(", ")}
-            </p>
-          )}
-        </div>
 
-        {/* Associação de Testes */}
-        <div className="border-t pt-3">
-          <Dropdown
-            label="Associar Teste"
-            name="testes"
-            value=""
-            onChange={(e) => handleAddRelacionamento("testes", e.target.value)}
-            options={testesDisponiveis.map((t) => t.tipo)}
-          />
-          {dados.testes?.length > 0 && (
-            <p className="text-sm text-gray-600 mt-1">
-              Testes vinculados: {dados.testes.join(", ")}
-            </p>
-          )}
-        </div>
+        <Dropdown
+          label="Associar Etapa"
+          name="etapas"
+          value=""
+          onChange={(e) => handleAddRelacionamento("etapas", e.target.value)}
+          options={etapasDisponiveis.map((e) => e.nome)}
+        />
+        {dados.etapas?.length > 0 && (
+          <p className="text-sm text-gray-600">
+            Etapas associadas: {dados.etapas.join(", ")}
+          </p>
+        )}
 
-        {/* Botões de ação */}
+        <Dropdown
+          label="Associar Teste"
+          name="testes"
+          value=""
+          onChange={(e) => handleAddRelacionamento("testes", e.target.value)}
+          options={testesDisponiveis.map((t) => t.tipo)}
+        />
+        {dados.testes?.length > 0 && (
+          <p className="text-sm text-gray-600">
+            Testes associados: {dados.testes.join(", ")}
+          </p>
+        )}
+
         <div className="mt-4 flex justify-end gap-3">
           <button
             onClick={handleDelete}
