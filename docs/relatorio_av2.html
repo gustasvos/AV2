@@ -80,19 +80,11 @@
 <body>
   <div class="page">
     <header>
-      <div class="logo">AV2</div>
-      <div>
-        <h1>Relatório Técnico — AV2</h1>
-        <div class="muted">Sistema de Gestão de Produção de Aeronaves — Evolução CLI → SPA React</div>
-        <div class="meta">
-          <div class="small">Data: <span id="report-date"></span></div>
-          <div class="small">Autor: Equipe de Desenvolvimento</div>
-          <div class="small">Versão: 1.0</div>
-        </div>
-      </div>
+        <h1>Relatório Técnico — AV2 - Gustavo Ribeiro da Rosa - 2º DSM</h1>
     </header>
-
+    
     <section class="section">
+      <h1>Sistema de Gestão de Produção de Aeronaves — Evolução CLI → SPA React</h1>
       <h2>Sumário</h2>
       <div class="toc">
         <ol>
@@ -100,11 +92,8 @@
           <li>Escopo e Público-alvo</li>
           <li>Requisitos Funcionais e Não-funcionais</li>
           <li>Hierarquia de Informação & Navegação</li>
-          <li>Fluxo do Usuário (wireframe de fluxo)</li>
-          <li>Wireframes (telas) — Espaço para imagens</li>
+          <li>Wireframes</li>
           <li>Modelo de Autenticação e Permissões</li>
-          <li>Persistência e Mocks</li>
-          <li>Observações e Próximos Passos</li>
         </ol>
       </div>
     </section>
@@ -129,7 +118,7 @@
         <li>CRUD para as entidades: Aeronaves, Peças, Etapas, Testes, Funcionários (admin).</li>
         <li>Associação entre entidades: aeronave ↔ peças, etapas, testes.</li>
         <li>Geração de relatórios vinculados a uma aeronave (visualização e exportação planejada).</li>
-        <li>Permissões (RBAC): ADMIN > ENGENHEIRO > OPERADOR; controle de visibilidade e ações.</li>
+        <li>Permissões: ADMIN > ENGENHEIRO > OPERADOR; controle de visibilidade e ações.</li>
       </ol>
 
       <h3>3.2 Requisitos Não-Funcionais</h3>
@@ -159,39 +148,20 @@
     </section>
 
     <section class="section">
-      <h2>5. Fluxo do Usuário</h2>
-      <p>Descrição do fluxo principal:</p>
-      <ol>
-        <li>Usuário autentica-se na tela de Login.</li>
-        <li>Dependendo do papel, a Sidebar ajusta os itens visíveis.</li>
-        <li>Usuário seleciona um módulo — o Main Content carrega a interface correspondente.</li>
-        <li>Em qualquer módulo, ao selecionar um item na tabela (ou card para o relatório), abre-se um modal para visualizar/editar.</li>
-        <li>Relatórios são gerados a partir da seleção de uma aeronave e ficam disponíveis no módulo "Relatório".</li>
-      </ol>
-
-      <figure>
-        <div class="placeholder" id="placeholder-flow">
-          Espaço reservado — insira o wireframe de fluxo (SVG/PNG) aqui
-        </div>
-        <figcaption>Figura 1 — Wireframe: Fluxo do usuário (Login → Módulos → Modal)</figcaption>
-      </figure>
-    </section>
-
-    <section class="section">
-      <h2>6. Wireframes (telas)</h2>
+      <h2>5. Wireframes</h2>
       <p>Espaço reservado para imagens dos wireframes das telas principais. Cole os arquivos SVG/PNG nos placeholders abaixo. Use legendas para identificar cada figura.</p>
 
       <div class="grid-2">
         <figure>
           <div class="placeholder" id="placeholder-wire-1">
-            <img src="docs/aerocode-wireframes/inicio-login.svg" alt="" style="width:100%; height:auto; border:1px solid #ccc;">
+            <img src="aerocode-wireframes/inicio-login.svg" alt="" style="width:100%; height:auto; border:1px solid #ccc;">
           </div>
           <figcaption>Figura 1 — Login</figcaption>
         </figure>
 
         <figure>
           <div class="placeholder" id="placeholder-wire-2">
-            <img src="docs/aerocode-wireframes/tela-inicial-sistema.svg" alt="" style="width:100%; height:auto; border:1px solid #ccc;">
+            <img src="aerocode-wireframes/tela-inicial-sistema.svg" alt="" style="width:100%; height:auto; border:1px solid #ccc;">
           </div>
           <figcaption>Figura 2 — Home / Dashboard</figcaption>
         </figure>
@@ -200,14 +170,14 @@
       <div class="grid-2" style="margin-top:12px;">
         <figure>
           <div class="placeholder" id="placeholder-wire-3">
-            <img src="docs/aerocode-wireframes/modal-editar-item.svg" alt="" style="width:100%; height:auto; border:1px solid #ccc;">
+            <img src="aerocode-wireframes/modal-editar-item.svg" alt="" style="width:100%; height:auto; border:1px solid #ccc;">
           </div>
           <figcaption>Figura 3 — Modal de Edição</figcaption>
         </figure>
 
         <figure>
           <div class="placeholder" id="placeholder-wire-4">
-            <img src="docs/aerocode-wireframes/visualiza-relatorio.svg" alt="" style="width:100%; height:auto; border:1px solid #ccc;">
+            <img src="aerocode-wireframes/visualiza-relatorio.svg" alt="" style="width:100%; height:auto; border:1px solid #ccc;">
           </div>
           <figcaption>Figura 5 — Relatórios (cards)</figcaption>
         </figure>
@@ -216,14 +186,14 @@
       <div class="grid-2" style="margin-top:12px;">
         <figure>
           <div class="placeholder" id="placeholder-wire-5">
-            <img src="docs/aerocode-wireframes/modal-relatorio.svg" alt="" style="width:100%; height:auto; border:1px solid #ccc;">
+            <img src="aerocode-wireframes/modal-relatorio.svg" alt="" style="width:100%; height:auto; border:1px solid #ccc;">
           </div>
           <figcaption>Figura 3 — Modal de detalhes do relatório</figcaption>
         </figure>
 
         <figure>
           <div class="placeholder" id="placeholder-wire-6">
-            <img src="docs/aerocode-wireframes/cadastro-item.svg" alt="" style="width:100%; height:auto; border:1px solid #ccc;">
+            <img src="aerocode-wireframes/cadastro-item.svg" alt="" style="width:100%; height:auto; border:1px solid #ccc;">
           </div>
           <figcaption>Figura 5 — Cadastro de itens </figcaption>
         </figure>
@@ -231,7 +201,7 @@
     </section>
 
     <section class="section">
-      <h2>7. Modelo de Autenticação</h2>
+      <h2>6. Modelo de Autenticação e Permissões</h2>
       <p>Autenticação - Modo protótipo:</p>
       <ul>
         <li>Usuários mockados (admin/eng/op) para simular níveis de acesso.</li>
