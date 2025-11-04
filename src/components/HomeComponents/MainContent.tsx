@@ -148,7 +148,7 @@ export default function MainContent({ itemSelecionado }: MainContentProps) {
   const aeronaves = itens["aeronaves"] || []
 
   return (
-    <main className="flex-1 p-6 bg-gray-100 overflow-y-auto rounded-t-md">
+    <main className="flex-1 p-6 bg-blue-100 overflow-y-auto rounded-t-md">
 
       {titulo && (
         <>

@@ -13,7 +13,7 @@ export default function HomePage() {
     }
 
   return (
-    <div className="h-screen flex flex-col bg-[#000927]">
+    <div className="h-screen flex flex-col bg-[#000B2E]">
       <Header />
 
       <div className="flex flex-1">
