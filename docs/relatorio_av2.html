@@ -1,12 +1,16 @@
 <!doctype html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Relatório Técnico — AV2 — Sistema de Gestão de Produção de Aeronaves</title>
   <style>
     /* Page layout for print-friendly PDF export */
-    @page { margin: 24mm; }
+    @page {
+      margin: 24mm;
+    }
+
     body {
       font-family: Inter, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       color: #222;
@@ -16,75 +20,195 @@
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
+
     .page {
       max-width: 900px;
       margin: 16px auto;
       padding: 24px;
       background: #fff;
-      box-shadow: 0 0 0 rgba(0,0,0,0);
+      box-shadow: 0 0 0 rgba(0, 0, 0, 0);
     }
+
     header {
       border-bottom: 1px solid #e6e6e6;
       padding-bottom: 12px;
       margin-bottom: 18px;
-      display:flex;
-      align-items:center;
-      gap:16px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
     }
+
     .logo {
-      width:72px;
-      height:72px;
-      background:#0f172a;
-      border-radius:8px;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      color:white;
-      font-weight:700;
+      width: 72px;
+      height: 72px;
+      background: #0f172a;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
     }
-    h1 { font-size:20px; margin:0; }
-    h2 { font-size:16px; margin:18px 0 8px; }
-    h3 { font-size:14px; margin:12px 0 6px; }
-    p { margin:8px 0; font-size:13px; color:#2b2b2b; }
-    .muted { color:#666; font-size:12px; }
-    .meta { display:flex; gap:12px; flex-wrap:wrap; margin-top:8px; }
-    .section { margin-bottom:18px; }
-    ol, ul { margin:8px 0 8px 20px; }
+
+    h1 {
+      font-size: 20px;
+      margin: 0;
+    }
+
+    h2 {
+      font-size: 16px;
+      margin: 18px 0 8px;
+    }
+
+    h3 {
+      font-size: 14px;
+      margin: 12px 0 6px;
+    }
+
+    p {
+      margin: 8px 0;
+      font-size: 13px;
+      color: #2b2b2b;
+    }
+
+    .muted {
+      color: #666;
+      font-size: 12px;
+    }
+
+    .meta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .section {
+      margin-bottom: 18px;
+    }
+
+    ol,
+    ul {
+      margin: 8px 0 8px 20px;
+    }
+
     .placeholder {
       border: 2px dashed #d1d5db;
       min-height: 160px;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      color:#6b7280;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #6b7280;
       background: #fafafa;
-      border-radius:8px;
+      border-radius: 8px;
     }
-    figure { margin:12px 0; }
-    figcaption { font-size:12px; color:#555; margin-top:6px; text-align:center; }
-    .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-    .small { font-size:12px; color:#444; }
-    .toc { background:#fbfbfb; border:1px solid #eee; padding:12px; border-radius:6px; }
-    .pagebreak { page-break-after: always; }
-    footer { border-top:1px solid #eee; padding-top:12px; margin-top:18px; color:#666; font-size:12px; display:flex; justify-content:space-between; }
-    .badge { display:inline-block; padding:4px 8px; background:#eef2ff; border-radius:6px; color:#3730a3; font-weight:600; font-size:12px; }
+
+    figure {
+      margin: 12px 0;
+    }
+
+    figcaption {
+      font-size: 12px;
+      color: #555;
+      margin-top: 6px;
+      text-align: center;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .small {
+      font-size: 12px;
+      color: #444;
+    }
+
+    .toc {
+      background: #fbfbfb;
+      border: 1px solid #eee;
+      padding: 12px;
+      border-radius: 6px;
+    }
+
+    .pagebreak {
+      page-break-after: always;
+    }
+
+    footer {
+      border-top: 1px solid #eee;
+      padding-top: 12px;
+      margin-top: 18px;
+      color: #666;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 8px;
+      background: #eef2ff;
+      border-radius: 6px;
+      color: #3730a3;
+      font-weight: 600;
+      font-size: 12px;
+    }
+
     /* card style for report previews */
-    .card-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(260px,1fr)); gap:12px; }
-    .card { border:1px solid #e6e6e6; border-radius:8px; padding:12px; background:white; box-shadow: 0 1px 4px rgba(16,24,40,0.03); }
-    .card h4 { margin:0 0 6px; font-size:14px; }
-    .card .meta { font-size:12px; color:#555; margin-top:8px; }
-    .muted-block { background:#f8fafc; border:1px solid #eef2f7; padding:10px; border-radius:6px; margin-top:8px; color:#334155; }
-    .kbd { font-family: monospace; background:#f3f4f6; padding:2px 6px; border-radius:4px; font-size:11px; }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      border: 1px solid #e6e6e6;
+      border-radius: 8px;
+      padding: 12px;
+      background: white;
+      box-shadow: 0 1px 4px rgba(16, 24, 40, 0.03);
+    }
+
+    .card h4 {
+      margin: 0 0 6px;
+      font-size: 14px;
+    }
+
+    .card .meta {
+      font-size: 12px;
+      color: #555;
+      margin-top: 8px;
+    }
+
+    .muted-block {
+      background: #f8fafc;
+      border: 1px solid #eef2f7;
+      padding: 10px;
+      border-radius: 6px;
+      margin-top: 8px;
+      color: #334155;
+    }
+
+    .kbd {
+      font-family: monospace;
+      background: #f3f4f6;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 11px;
+    }
   </style>
 </head>
+
 <body>
   <div class="page">
     <header>
-        <h1>Relatório Técnico — AV2 - Gustavo Ribeiro da Rosa - 2º DSM</h1>
+      <h1>Relatório Técnico — AV2 - Gustavo Ribeiro da Rosa - 2º DSM</h1>
     </header>
-    
+
     <section class="section">
-      <h1>Sistema de Gestão de Produção de Aeronaves — Evolução CLI → SPA React</h1>
+      <h1>Sistema de Gestão de Produção de Aeronaves</h1>
       <h2>Sumário</h2>
       <div class="toc">
         <ol>
@@ -100,14 +224,21 @@
 
     <section class="section">
       <h2>1. Introdução e Contexto</h2>
-      <p>Esta versão (AV2) torna a aplicação original desenvolvida inicialmente como interface de linha de comando (CLI) em uma aplicação web de página única (SPA) usando React + Vite, utilizando os benefícios das interfaces gráficas (GUI).</p>
-      <p class="muted">Resumo do sistema original (CLI): suporte a três tipos de usuário — Administrador, Engenheiro e Operador — com hierarquia de privilégios. O administrador tinha acesso total; o engenheiro, acesso a aeronaves/peças/etapas/testes; o operador, permissões limitadas para alterar status.</p>
+      <p>Esta versão (AV2) torna a aplicação original desenvolvida inicialmente como interface de linha de comando (CLI)
+        em uma aplicação web de página única (SPA) usando React + Vite, utilizando os benefícios das interfaces gráficas
+        (GUI).</p>
+      <p class="muted">Resumo do sistema original (CLI): suporte a três tipos de usuário — Administrador, Engenheiro e
+        Operador — com hierarquia de privilégios. O administrador tinha acesso total; o engenheiro, acesso a
+        aeronaves/peças/etapas/testes; o operador, permissões limitadas para alterar status.</p>
     </section>
 
     <section class="section">
       <h2>2. Escopo e Público-alvo</h2>
-      <p><strong>Escopo:</strong> Gerenciar cadastro, edição e associação de aeronaves, peças, etapas e testes; gerar relatórios vinculados a aeronaves; controlar acesso por níveis (RBAC); persistir dados localmente para prototipagem.</p>
-      <p><strong>Público-alvo:</strong> Empresas militares e comerciais de aviação que precisam rastrear produção, integração de componentes, etapas de montagem e resultados de testes.</p>
+      <p><strong>Escopo:</strong> Gerenciar cadastro, edição e associação de aeronaves, peças, etapas e testes; gerar
+        relatórios vinculados a aeronaves; controlar acesso por níveis (RBAC); persistir dados localmente para
+        prototipagem.</p>
+      <p><strong>Público-alvo:</strong> Empresas militares e comerciais de aviação que precisam rastrear produção,
+        integração de componentes, etapas de montagem e resultados de testes.</p>
     </section>
 
     <section class="section">
@@ -135,33 +266,37 @@
       <p>O layout principal segue padrão administrativo com três áreas:</p>
       <ul>
         <li><strong>Header:</strong> título, usuário logado e ação de logout.</li>
-        <li><strong>Sidebar:</strong> navegação entre módulos (Aeronaves, Peças, Etapas, Testes, Relatório, Funcionários — visível conforme permissão).</li>
-        <li><strong>Main Content:</strong> área dinâmica que carrega formulários, tabelas e cards conforme o módulo selecionado.</li>
+        <li><strong>Sidebar:</strong> navegação entre módulos (Aeronaves, Peças, Etapas, Testes, Relatório, Funcionários
+          — visível conforme permissão).</li>
+        <li><strong>Main Content:</strong> área dinâmica que carrega formulários, tabelas e cards conforme o módulo
+          selecionado.</li>
       </ul>
 
       <h3>Permissões de Usuários</h3>
       <ul>
         <li><strong>ADMIN:</strong> Cadastrar, editar e excluir todas as entidades; ver e gerir funcionários.</li>
-        <li><strong>ENGENHEIRO:</strong> Cadastrar e editar aeronaves, peças, etapas e testes; não pode gerir funcionários.</li>
+        <li><strong>ENGENHEIRO:</strong> Cadastrar e editar aeronaves, peças, etapas e testes; não pode gerir
+          funcionários.</li>
         <li><strong>OPERADOR:</strong> Apenas visualização.</li>
       </ul>
     </section>
 
     <section class="section">
       <h2>5. Wireframes</h2>
-      <p>Espaço reservado para imagens dos wireframes das telas principais. Cole os arquivos SVG/PNG nos placeholders abaixo. Use legendas para identificar cada figura.</p>
+      <p>Espaço reservado para imagens dos wireframes das telas principais. Cole os arquivos SVG/PNG nos placeholders
+        abaixo. Use legendas para identificar cada figura.</p>
 
       <div class="grid-2">
         <figure>
           <div class="placeholder" id="placeholder-wire-1">
-            <img src="aerocode-wireframes/inicio-login.svg" alt="" style="width:100%; height:auto; border:1px solid #ccc;">
+            <img src="aerocode-wireframes/inicio-login.svg" alt="" style="width:100%; height:auto;">
           </div>
           <figcaption>Figura 1 — Login</figcaption>
         </figure>
 
         <figure>
           <div class="placeholder" id="placeholder-wire-2">
-            <img src="aerocode-wireframes/tela-inicial-sistema.svg" alt="" style="width:100%; height:auto; border:1px solid #ccc;">
+            <img src="aerocode-wireframes/tela-inicial-sistema.svg" alt="" style="width:100%; height:auto;">
           </div>
           <figcaption>Figura 2 — Home / Dashboard</figcaption>
         </figure>
@@ -170,43 +305,46 @@
       <div class="grid-2" style="margin-top:12px;">
         <figure>
           <div class="placeholder" id="placeholder-wire-3">
-            <img src="aerocode-wireframes/modal-editar-item.svg" alt="" style="width:100%; height:auto; border:1px solid #ccc;">
+            <img src="aerocode-wireframes/modal-editar-item.svg" alt="" style="width:100%; height:auto;">
           </div>
           <figcaption>Figura 3 — Modal de Edição</figcaption>
         </figure>
 
         <figure>
           <div class="placeholder" id="placeholder-wire-4">
-            <img src="aerocode-wireframes/visualiza-relatorio.svg" alt="" style="width:100%; height:auto; border:1px solid #ccc;">
+            <img src="aerocode-wireframes/visualiza-relatorio.svg" alt="" style="width:100%; height:auto;">
           </div>
-          <figcaption>Figura 5 — Relatórios (cards)</figcaption>
+          <figcaption>Figura 4 — Relatórios (cards)</figcaption>
         </figure>
       </div>
 
       <div class="grid-2" style="margin-top:12px;">
         <figure>
           <div class="placeholder" id="placeholder-wire-5">
-            <img src="aerocode-wireframes/modal-relatorio.svg" alt="" style="width:100%; height:auto; border:1px solid #ccc;">
+            <img src="aerocode-wireframes/modal-relatorio.svg" alt="" style="width:100%; height:auto;">
           </div>
-          <figcaption>Figura 3 — Modal de detalhes do relatório</figcaption>
+          <figcaption>Figura 5 — Modal de detalhes do relatório</figcaption>
         </figure>
 
         <figure>
           <div class="placeholder" id="placeholder-wire-6">
-            <img src="aerocode-wireframes/cadastro-item.svg" alt="" style="width:100%; height:auto; border:1px solid #ccc;">
+            <img src="aerocode-wireframes/cadastro-item.svg" alt="" style="width:100%; height:auto;">
           </div>
-          <figcaption>Figura 5 — Cadastro de itens </figcaption>
+          <figcaption>Figura 6 — Cadastro de itens</figcaption>
         </figure>
       </div>
     </section>
+
 
     <section class="section">
       <h2>6. Modelo de Autenticação e Permissões</h2>
       <p>Autenticação - Modo protótipo:</p>
       <ul>
         <li>Usuários mockados (admin/eng/op) para simular níveis de acesso.</li>
-        <li>O <span class="kbd">localStorage</span> armazena o objeto <span class="kbd">usuarioLogado</span> durante a sessão.</li>
-        <li>Componentes consultam o <span class="kbd">usuarioLogado.nivelPermissao</span> para permitir/ocultar ações.</li>
+        <li>O <span class="kbd">localStorage</span> armazena o objeto <span class="kbd">usuarioLogado</span> durante a
+          sessão.</li>
+        <li>Componentes consultam o <span class="kbd">usuarioLogado.nivelPermissao</span> para permitir/ocultar ações.
+        </li>
       </ul>
     </section>
 
@@ -229,4 +367,5 @@
     })();
   </script>
 </body>
+
 </html>
